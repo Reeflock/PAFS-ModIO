@@ -10,10 +10,19 @@ public class PAFSModIOProgression {
     return gamedataProficiencyType.Invalid;
   }
 
-  public static function IsStockItem(item: TweakDBID): Bool {
-    return item == T"Items.PAFS_PerkShard" || item == T"Items.PAFS_AttributeShard" ||
-           item == T"Items.PAFS_HealthFood" || item == T"Items.PAFS_CyberwareCapacityShard" ||
-           item == T"Items.PAFS_RAMShard" || PAFSModIOProgression.GetSkill(item) != gamedataProficiencyType.Invalid;
+  // These bits are saved in quest facts. Keep the assignments stable.
+  public static function GetStockBit(item: TweakDBID): Int32 {
+    if (item == T"Items.PAFS_PerkShard") { return 1; }
+    if (item == T"Items.PAFS_AttributeShard") { return 2; }
+    if (item == T"Items.PAFS_HealthFood") { return 4; }
+    if (item == T"Items.PAFS_CyberwareCapacityShard") { return 8; }
+    if (item == T"Items.PAFS_RAMShard") { return 16; }
+    if (item == T"Items.PAFS_SoloShard_T2") { return 32; }
+    if (item == T"Items.PAFS_ShinobiShard_T2") { return 64; }
+    if (item == T"Items.PAFS_EngineerShard_T2") { return 128; }
+    if (item == T"Items.PAFS_NetrunnerShard_T2") { return 256; }
+    if (item == T"Items.PAFS_HeadhunterShard_T2") { return 512; }
+    return 0;
   }
 
   public static function GetDevelopment(player: PlayerPuppet): PlayerDevelopmentSystem {
@@ -104,6 +113,14 @@ static function GetBuyPrice(vendorObject: weak<GameObject>, itemID: ItemID): Int
   return MarketSystem.GetBuyPrice(vendorObject, itemID);
 }
 
+@addField(Vendor)
+var m_pafsStockReconciled: Bool;
+
+@addMethod(Vendor)
+private function PAFSStockFact(vendorObject: weak<GameObject>): CName {
+  return StringToName("pafs_stock_v4_" + EntityID.ToDebugStringDecimal(vendorObject.GetEntityID()));
+}
+
 @addMethod(Vendor)
 private function PAFSMigrateSavedStock() {
   var records: array<weak<VendorItem_Record>>;
@@ -111,27 +128,38 @@ private function PAFSMigrateSavedStock() {
   var expected: array<SItemStack>;
   var expectedItems: array<TweakDBID>;
   var existingItems: array<TweakDBID>;
+  var vendorObject: weak<GameObject>;
   var player: PlayerPuppet;
   var quests: QuestsSystem;
-  var migrationFact: CName;
+  var stockFact: CName;
+  var savedState: Int32;
+  var depleted: Int32;
+  var legacyMigration: Bool;
   var item: TweakDBID;
   var expectedIndex: Int32;
   var i: Int32;
 
-  if (this.m_vendorRecord == NULL || this.m_vendorObject == NULL) {
+  if (this.m_pafsStockReconciled) { return; }
+  vendorObject = this.GetVendorObject();
+  if (this.m_vendorRecord == NULL || vendorObject == NULL) {
     return;
   }
   player = GetPlayer(this.m_gameInstance);
   if (player == NULL) { return; }
   quests = GameInstance.GetQuestsSystem(this.m_gameInstance);
-  migrationFact = StringToName("pafs_economy_v3_" + EntityID.ToDebugStringDecimal(this.m_vendorObject.GetEntityID()));
-  if (quests == NULL || quests.GetFact(migrationFact) > 0) { return; }
+  if (quests == NULL) { return; }
+  stockFact = this.PAFSStockFact(vendorObject);
+  savedState = quests.GetFact(stockFact);
+  // Zero marks an untracked vendor. Positive values store the sold-out mask plus one.
+  depleted = Max(0, savedState - 1);
+  legacyMigration = savedState == 0 &&
+    quests.GetFact(StringToName("pafs_economy_v3_" + EntityID.ToDebugStringDecimal(vendorObject.GetEntityID()))) > 0;
 
   this.m_vendorRecord.ItemStock(records);
   for (i = 0; i < records.Size(); i += 1) {
     if (records[i] == NULL || records[i].Item() == NULL) { continue; }
     item = records[i].Item().GetID();
-    if (!PAFSModIOProgression.IsStockItem(item) || expectedItems.Contains(item)) { continue; }
+    if (PAFSModIOProgression.GetStockBit(item) == 0 || expectedItems.Contains(item)) { continue; }
     stacks.Clear();
     this.CreateStacksFromVendorItem(stacks, records[i], player);
     if (stacks.Size() > 0) {
@@ -146,7 +174,7 @@ private function PAFSMigrateSavedStock() {
   // Reconcile PAFS stacks only. Preserve smaller quantities already in stock.
   for (i = this.m_stock.Size() - 1; i >= 0; i -= 1) {
     item = ItemID.GetTDBID(this.m_stock[i].itemID);
-    if (!PAFSModIOProgression.IsStockItem(item)) { continue; }
+    if (PAFSModIOProgression.GetStockBit(item) == 0) { continue; }
     expectedIndex = expectedItems.FindFirst(item);
     if (expectedIndex < 0 || existingItems.Contains(item)) {
       this.m_stock.Erase(i);
@@ -154,6 +182,7 @@ private function PAFSMigrateSavedStock() {
       continue;
     }
     existingItems.PushBack(item);
+    depleted = depleted & ~PAFSModIOProgression.GetStockBit(item);
     if (this.m_stock[i].quantity > expected[expectedIndex].quantity) {
       this.m_stock[i].quantity = expected[expectedIndex].quantity;
       this.m_inventoryInit = false;
@@ -165,24 +194,88 @@ private function PAFSMigrateSavedStock() {
     }
   }
   for (i = 0; i < expected.Size(); i += 1) {
-    if (!existingItems.Contains(expectedItems[i])) {
+    item = expectedItems[i];
+    if (existingItems.Contains(item)) { continue; }
+    if (legacyMigration && existingItems.Size() > 0) {
+      // Old saves with remaining PAFS stock can have legitimately depleted stacks.
+      depleted = depleted | PAFSModIOProgression.GetStockBit(item);
+    }
+    if ((depleted & PAFSModIOProgression.GetStockBit(item)) == 0) {
       this.AddItemsToStock(expected[i]);
       this.m_inventoryInit = false;
     }
   }
-  quests.SetFact(migrationFact, 1);
+  this.FillVendorInventory(false);
+  if (this.m_inventoryInit) {
+    quests.SetFact(stockFact, depleted + 1);
+    this.m_pafsStockReconciled = true;
+  }
+}
+
+@wrapMethod(Vendor)
+function RemoveItemsFromStock(const itemStack: ref<SItemStack>): Bool {
+  var removed: Bool = this.RemoveItemsFromStock(itemStack);
+  var bit: Int32 = PAFSModIOProgression.GetStockBit(ItemID.GetTDBID(itemStack.itemID));
+  var vendorObject: weak<GameObject>;
+  var quests: QuestsSystem;
+  var stockFact: CName;
+  var depleted: Int32;
+
+  if (!removed || bit == 0 || this.GetItemIndex(itemStack.itemID) >= 0) { return removed; }
+  vendorObject = this.GetVendorObject();
+  quests = GameInstance.GetQuestsSystem(this.m_gameInstance);
+  if (vendorObject != NULL && quests != NULL) {
+    stockFact = this.PAFSStockFact(vendorObject);
+    depleted = Max(0, quests.GetFact(stockFact) - 1);
+    quests.SetFact(stockFact, (depleted | bit) + 1);
+  }
+  return removed;
+}
+
+@wrapMethod(Vendor)
+function RegenerateStock() {
+  var vendorObject: weak<GameObject>;
+  var quests: QuestsSystem;
+  var stockFact: CName;
+
+  this.RegenerateStock();
+  vendorObject = this.GetVendorObject();
+  quests = GameInstance.GetQuestsSystem(this.m_gameInstance);
+  if (vendorObject != NULL && quests != NULL) {
+    stockFact = this.PAFSStockFact(vendorObject);
+    if (quests.GetFact(stockFact) > 1) { quests.SetFact(stockFact, 1); }
+  }
 }
 
 @wrapMethod(Vendor)
 function OnVendorMenuOpen() {
-  this.PAFSMigrateSavedStock();
   this.OnVendorMenuOpen();
+  this.PAFSMigrateSavedStock();
 }
 
 @wrapMethod(Vendor)
 function AlwaysInStock(itemTDBID: TweakDBID): Bool {
   // Keep JSON entries out of the random restock pool.
-  return PAFSModIOProgression.IsStockItem(itemTDBID) || this.AlwaysInStock(itemTDBID);
+  return PAFSModIOProgression.GetStockBit(itemTDBID) != 0 || this.AlwaysInStock(itemTDBID);
+}
+
+@wrapMethod(Vendor)
+function BuyItemsFromVendor(const itemsStack: ref<array<SItemStack>>, requestId: Int32) {
+  var player: PlayerPuppet = GetPlayer(this.m_gameInstance);
+  var checkout: array<SItemStack>;
+  var stack: SItemStack;
+  var allowed: Int32;
+  var i: Int32;
+
+  for (i = 0; i < itemsStack.Size(); i += 1) {
+    stack = itemsStack[i];
+    allowed = PAFSModIOProgression.GetAllowedQuantity(player, ItemID.GetTDBID(stack.itemID), stack.quantity);
+    if (allowed == 0 && stack.quantity > 0) { continue; }
+    stack.quantity = allowed;
+    checkout.PushBack(stack);
+  }
+  // The original checkout uses this quantity for payment, transfer, and stock.
+  this.BuyItemsFromVendor(checkout, requestId);
 }
 
 @wrapMethod(Vendor)

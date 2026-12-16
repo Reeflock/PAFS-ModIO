@@ -13,7 +13,7 @@ These are the fixed Balanced settings for PAFS 1.1.0. Prices are final checkout 
 | Permanent Health Food | €$15,000 | +7 max health | Uncapped | 10 per restock |
 | **Tier 2 Skill Shard** | **€$12,000** | **+1,000 skill XP** | Level 60 per skill | **10 per stocked skill** |
 
-Vendors stop selling capacity, RAM, or skill shards once the player reaches the corresponding cap. Below the cap, the purchase quantity is limited to the number of shards needed to reach it.
+Vendors stop selling capacity, RAM, or skill shards once the player reaches the corresponding cap. The shop and checkout limit purchases to the number of shards the player can still use.
 
 ## Specialized vendor distribution
 
@@ -34,4 +34,4 @@ Drop Points, vending machines, and Glamdocs are excluded.
 
 The selected food vendors are recorded in the native JSON. The base-game list covers one outlet in each Night City district and one in the Badlands. Dogtown has three selected outlets, including Stadium food vendor 01.
 
-On the first visit to a shop under this economy, the port refreshes its saved PAFS stock once. That refresh adds missing eligible stacks, caps existing stacks at the new limits, and removes retired PAFS entries. Subsequent restocks follow the game's schedule.
+When a shop first loads, PAFS checks its saved stock and can restore missing stacks after the mod is re-enabled. PAFS tracks sold-out items so they stay depleted until the vendor's normal restock.
