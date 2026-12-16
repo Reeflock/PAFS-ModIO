@@ -6,7 +6,7 @@ Buy Perk Point Shards for **€$20,000** and Attribute Point Shards for **€$30
 
 Use one edition of PAFS at a time. This edition uses the fixed Balanced economy and runs on the game's native mod support, with zero framework dependencies. On an existing save, the first visit to each shop refreshes its PAFS stock. Later replenishment follows that vendor's normal restock schedule.
 
-The 1.0.0 candidate was tested on Cyberpunk 2077 patch 2.51 on Windows. The package passed local REDmod validation for Windows, Mac, PlayStation 5, Xbox Series X|S, and Nintendo Switch 2. In-game mod.io delivery and console play are pending verification. The custom Capacity, RAM, and Health Food descriptions are in English.
+The 1.1.0 package was tested on Cyberpunk 2077 patch 2.51 on Windows. It passed local REDmod validation for Windows, Mac, PlayStation 5, Xbox Series X|S, and Nintendo Switch 2. In-game mod.io delivery and console play are pending verification. The custom Capacity, RAM, and Health Food descriptions are in English.
 
 ## Build from source
 

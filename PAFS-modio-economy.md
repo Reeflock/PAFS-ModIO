@@ -1,6 +1,6 @@
 # PAFS mod.io economy and vendor distribution
 
-These are the fixed Balanced settings for PAFS 1.0.0. Prices are final checkout prices and stay the same at every eligible vendor, regardless of Street Cred. Vendors stock Tier 2 skill shards.
+These are the fixed Balanced settings for PAFS 1.1.0. Prices are final checkout prices and stay the same at every eligible vendor, regardless of Street Cred. Vendors stock Tier 2 skill shards.
 
 ## Balanced economy
 
