@@ -1,0 +1,345 @@
+{
+  "Vendors.BlackMarketer_HUB": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.Chinese_Food_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Clothes_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Drinks_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Grilled_Food_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Kiosk_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.Market_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.Packed_Food_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Tech_Junk_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_con_clothingshop_001": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cz_con_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.cz_con_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_con_junkshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_con_medic_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_con_netrunner_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_con_ripdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_monument_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.cz_monument_ripperdoc_anderson": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_monument_ripperdoc_farida": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_clothing_001": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_food_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_food_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_food_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_junk_01_marcin_i": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_junk_01_michal_k": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_medic_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_netrunner_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.cz_stadium_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.mq303_shank": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.nw4_spaceport_medic_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.q302_Ronald_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.q303_casino_cashier_EP1": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.sts_ep1_01_odel": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.sts_ep1_06_drug_dealer": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.sts_ep1_10_bill_hotdog": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  }
+}

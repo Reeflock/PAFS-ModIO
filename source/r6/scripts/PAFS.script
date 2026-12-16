@@ -1,0 +1,342 @@
+@module "PAFSModIO"
+
+public class PAFSModIOProgression {
+  public static function GetSkill(item: TweakDBID): gamedataProficiencyType {
+    if (item == T"Items.PAFS_SoloShard_T2") { return gamedataProficiencyType.StrengthSkill; }
+    if (item == T"Items.PAFS_ShinobiShard_T2") { return gamedataProficiencyType.ReflexesSkill; }
+    if (item == T"Items.PAFS_EngineerShard_T2") { return gamedataProficiencyType.TechnicalAbilitySkill; }
+    if (item == T"Items.PAFS_NetrunnerShard_T2") { return gamedataProficiencyType.IntelligenceSkill; }
+    if (item == T"Items.PAFS_HeadhunterShard_T2") { return gamedataProficiencyType.CoolSkill; }
+    return gamedataProficiencyType.Invalid;
+  }
+
+  public static function IsStockItem(item: TweakDBID): Bool {
+    return item == T"Items.PAFS_PerkShard" || item == T"Items.PAFS_AttributeShard" ||
+           item == T"Items.PAFS_HealthFood" || item == T"Items.PAFS_CyberwareCapacityShard" ||
+           item == T"Items.PAFS_RAMShard" || PAFSModIOProgression.GetSkill(item) != gamedataProficiencyType.Invalid;
+  }
+
+  public static function GetDevelopment(player: PlayerPuppet): PlayerDevelopmentSystem {
+    return ((PlayerDevelopmentSystem)(GameInstance.GetScriptableSystemsContainer(player.GetGame()).Get('PlayerDevelopmentSystem')));
+  }
+
+  public static function GetSkillXP(player: PlayerPuppet, development: PlayerDevelopmentSystem, skill: gamedataProficiencyType, requested: Int32): Int32 {
+    var level: Int32;
+    var xp: Int32;
+    var nextLevel: Int32;
+    var step: Int32;
+    var record: Proficiency_Record;
+    var stats: StatsDataSystem;
+
+    level = development.GetProficiencyLevel(player, skill);
+    if (level >= 60 || development.IsProficiencyMaxLvl(player, skill)) {
+      return 0;
+    }
+    xp = development.GetRemainingExpForLevelUp(player, skill);
+    if (xp < 0) {
+      return 0;
+    }
+    record = RPGManager.GetProficiencyRecord(skill);
+    stats = GameInstance.GetStatsDataSystem(player.GetGame());
+    if (record == NULL || stats == NULL) {
+      return Min(requested, xp);
+    }
+    for (nextLevel = level + 2; nextLevel <= 60 && xp < requested; nextLevel += 1) {
+      step = ((Int32)(stats.GetValueFromCurve(record.CurveSetName(), ((Float)(nextLevel)), record.CurveName())));
+      if (step <= 0) {
+        break;
+      }
+      xp += step;
+    }
+    return Min(xp, requested);
+  }
+
+  public static function GetCapacityCap(): Float {
+    var cap: Float = TDB.GetFloat(T"BaseStats.Humanity.max");
+    return cap > 0.0 ? cap : 450.0;
+  }
+
+  public static function GetStatHeadroom(player: PlayerPuppet, stat: gamedataStatType): Float {
+    var stats: StatsSystem = GameInstance.GetStatsSystem(player.GetGame());
+    var cap: Float = stat == gamedataStatType.Humanity ? PAFSModIOProgression.GetCapacityCap() : 50.0;
+    return MaxF(0.0, cap - stats.GetStatValue(player.GetEntityID(), stat));
+  }
+
+  public static function GetAllowedQuantity(player: PlayerPuppet, item: TweakDBID, quantity: Int32): Int32 {
+    var skill: gamedataProficiencyType;
+    var development: PlayerDevelopmentSystem;
+    var xp: Int32;
+
+    if (player == NULL || quantity <= 0) { return quantity; }
+    if (item == T"Items.PAFS_CyberwareCapacityShard") {
+      return Min(quantity, CeilF(PAFSModIOProgression.GetStatHeadroom(player, gamedataStatType.Humanity) / 5.0));
+    }
+    if (item == T"Items.PAFS_RAMShard") {
+      return Min(quantity, CeilF(PAFSModIOProgression.GetStatHeadroom(player, gamedataStatType.Memory)));
+    }
+    skill = PAFSModIOProgression.GetSkill(item);
+    if (skill == gamedataProficiencyType.Invalid) { return quantity; }
+    development = PAFSModIOProgression.GetDevelopment(player);
+    if (development == NULL) { return 0; }
+    xp = PAFSModIOProgression.GetSkillXP(player, development, skill, quantity * 1000);
+    return (xp + 999) / 1000;
+  }
+
+  public static function GrantStat(player: PlayerPuppet, stat: gamedataStatType, amount: Float) {
+    var modifier: gameConstantStatModifierData = new gameConstantStatModifierData;
+    modifier.modifierType = gameStatModifierType.Additive;
+    modifier.statType = stat;
+    modifier.value = amount;
+    GameInstance.GetStatsSystem(player.GetGame()).AddSavedModifier(player.GetEntityID(), modifier);
+  }
+}
+
+@wrapMethod(MarketSystem)
+static function GetBuyPrice(vendorObject: weak<GameObject>, itemID: ItemID): Int32 {
+  var item: TweakDBID = ItemID.GetTDBID(itemID);
+
+  if (item == T"Items.PAFS_PerkShard") { return 20000; }
+  if (item == T"Items.PAFS_AttributeShard") { return 30000; }
+  if (item == T"Items.PAFS_CyberwareCapacityShard") { return 25000; }
+  if (item == T"Items.PAFS_RAMShard") { return 35000; }
+  if (item == T"Items.PAFS_HealthFood") { return 15000; }
+  if (PAFSModIOProgression.GetSkill(item) != gamedataProficiencyType.Invalid) { return 12000; }
+  return MarketSystem.GetBuyPrice(vendorObject, itemID);
+}
+
+@addMethod(Vendor)
+private function PAFSMigrateSavedStock() {
+  var records: array<weak<VendorItem_Record>>;
+  var stacks: array<SItemStack>;
+  var expected: array<SItemStack>;
+  var expectedItems: array<TweakDBID>;
+  var existingItems: array<TweakDBID>;
+  var player: PlayerPuppet;
+  var quests: QuestsSystem;
+  var migrationFact: CName;
+  var item: TweakDBID;
+  var expectedIndex: Int32;
+  var i: Int32;
+
+  if (this.m_vendorRecord == NULL || this.m_vendorObject == NULL) {
+    return;
+  }
+  player = GetPlayer(this.m_gameInstance);
+  if (player == NULL) { return; }
+  quests = GameInstance.GetQuestsSystem(this.m_gameInstance);
+  migrationFact = StringToName("pafs_economy_v3_" + EntityID.ToDebugStringDecimal(this.m_vendorObject.GetEntityID()));
+  if (quests == NULL || quests.GetFact(migrationFact) > 0) { return; }
+
+  this.m_vendorRecord.ItemStock(records);
+  for (i = 0; i < records.Size(); i += 1) {
+    if (records[i] == NULL || records[i].Item() == NULL) { continue; }
+    item = records[i].Item().GetID();
+    if (!PAFSModIOProgression.IsStockItem(item) || expectedItems.Contains(item)) { continue; }
+    stacks.Clear();
+    this.CreateStacksFromVendorItem(stacks, records[i], player);
+    if (stacks.Size() > 0) {
+      expected.PushBack(stacks[0]);
+      expectedItems.PushBack(item);
+    }
+  }
+  // Both core entries must resolve before editing saved stock.
+  if (!expectedItems.Contains(T"Items.PAFS_PerkShard") || !expectedItems.Contains(T"Items.PAFS_AttributeShard")) { return; }
+  this.LazyInitStock();
+
+  // Reconcile PAFS stacks only. Preserve smaller quantities already in stock.
+  for (i = this.m_stock.Size() - 1; i >= 0; i -= 1) {
+    item = ItemID.GetTDBID(this.m_stock[i].itemID);
+    if (!PAFSModIOProgression.IsStockItem(item)) { continue; }
+    expectedIndex = expectedItems.FindFirst(item);
+    if (expectedIndex < 0 || existingItems.Contains(item)) {
+      this.m_stock.Erase(i);
+      this.m_inventoryInit = false;
+      continue;
+    }
+    existingItems.PushBack(item);
+    if (this.m_stock[i].quantity > expected[expectedIndex].quantity) {
+      this.m_stock[i].quantity = expected[expectedIndex].quantity;
+      this.m_inventoryInit = false;
+    }
+    if (this.m_stock[i].vendorItemID != expected[expectedIndex].vendorItemID) {
+      this.m_stock[i].vendorItemID = expected[expectedIndex].vendorItemID;
+      this.m_stock[i].requirement = expected[expectedIndex].requirement;
+      this.m_inventoryInit = false;
+    }
+  }
+  for (i = 0; i < expected.Size(); i += 1) {
+    if (!existingItems.Contains(expectedItems[i])) {
+      this.AddItemsToStock(expected[i]);
+      this.m_inventoryInit = false;
+    }
+  }
+  quests.SetFact(migrationFact, 1);
+}
+
+@wrapMethod(Vendor)
+function OnVendorMenuOpen() {
+  this.PAFSMigrateSavedStock();
+  this.OnVendorMenuOpen();
+}
+
+@wrapMethod(Vendor)
+function AlwaysInStock(itemTDBID: TweakDBID): Bool {
+  // Keep JSON entries out of the random restock pool.
+  return PAFSModIOProgression.IsStockItem(itemTDBID) || this.AlwaysInStock(itemTDBID);
+}
+
+@wrapMethod(Vendor)
+function GetItemsForSale(checkPlayerCanBuy: Bool): array<SItemStack> {
+  var stock: array<SItemStack>;
+  var available: array<SItemStack>;
+  var player: PlayerPuppet = GetPlayer(this.m_gameInstance);
+  var stack: SItemStack;
+  var i: Int32;
+  var quantity: Int32;
+
+  this.PAFSMigrateSavedStock();
+  stock = this.GetItemsForSale(checkPlayerCanBuy);
+  // Filter the returned list only. The vendor owns inventory and restock timing.
+  for (i = 0; i < stock.Size(); i += 1) {
+    stack = stock[i];
+    quantity = PAFSModIOProgression.GetAllowedQuantity(player, ItemID.GetTDBID(stack.itemID), stack.quantity);
+    if (quantity > 0 || quantity == stack.quantity) {
+      stack.quantity = quantity;
+      available.PushBack(stack);
+    }
+  }
+  return available;
+}
+
+@wrapMethod(UIInventoryItem)
+function GetName(): String {
+  if (this.GetTweakDBID() == T"Items.PAFS_HealthFood") {
+    return "Permanent Health Food";
+  }
+  return this.GetName();
+}
+
+@wrapMethod(UIInventoryItem)
+function GetDescription(): String {
+  var item: TweakDBID = this.GetTweakDBID();
+  if (item == T"Items.PAFS_CyberwareCapacityShard") {
+    return "Permanently increases Cyberware Capacity by up to 5 points. The last shard grants only the capacity remaining before the cap.";
+  }
+  if (item == T"Items.PAFS_RAMShard") {
+    return "Permanently increases maximum RAM by 1 point, up to 50 RAM.";
+  }
+  if (item == T"Items.PAFS_HealthFood") {
+    return "Permanently increases maximum Health by 7 points.";
+  }
+  return this.GetDescription();
+}
+
+@wrapMethod(ItemTooltipCommonController)
+function ShouldHideDescription(itemType: gamedataItemType): Bool {
+  var item: TweakDBID;
+  if (this.m_itemData != NULL) {
+    item = this.m_itemData.GetTweakDBID();
+    if (item == T"Items.PAFS_CyberwareCapacityShard" || item == T"Items.PAFS_RAMShard") {
+      return false;
+    }
+  }
+  return this.ShouldHideDescription(itemType);
+}
+
+@wrapMethod(FullscreenVendorGameController)
+function GetMaxQuantity(item: weak<UIInventoryItem>, optional isPlayerItem: Bool, optional isBuybackStack: Bool): Int32 {
+  var quantity: Int32 = this.GetMaxQuantity(item, isPlayerItem, isBuybackStack);
+  if (isPlayerItem || isBuybackStack || item == NULL || this.m_vendorUserData == NULL || this.m_storageUserData != NULL) {
+    return quantity;
+  }
+  return PAFSModIOProgression.GetAllowedQuantity(this.m_player, item.GetTweakDBID(), quantity);
+}
+
+@addMethod(PlayerPuppet)
+public function PAFSModIOShowReward(reward: String) {
+  SetWarningMessage(reward, SimpleMessageType.Neutral);
+}
+
+@wrapMethod(PlayerPuppet)
+event OnItemAddedToInventory(evt: ItemAddedEvent) {
+  var item: TweakDBID = ItemID.GetTDBID(evt.itemID);
+  var skill: gamedataProficiencyType = PAFSModIOProgression.GetSkill(item);
+  var transaction: TransactionSystem;
+  var development: PlayerDevelopmentSystem;
+  var request: AddExperience;
+  var count: Int32;
+  var remaining: Int32;
+  var xp: Int32;
+  var amount: Float;
+
+  if (item == T"Items.PAFS_PerkShard" || item == T"Items.PAFS_AttributeShard") {
+    // Vanilla learns the first skillbook. Drain any remainder left by a bulk purchase.
+    this.OnItemAddedToInventory(evt);
+    transaction = GameInstance.GetTransactionSystem(GetGame());
+    count = transaction.GetItemQuantity(this, evt.itemID);
+    while (count > 0) {
+      ItemActionsHelper.LearnItem(this, evt.itemID, true);
+      remaining = transaction.GetItemQuantity(this, evt.itemID);
+      if (remaining >= count) { break; }
+      count = remaining;
+    }
+    return;
+  }
+
+  if (item != T"Items.PAFS_CyberwareCapacityShard" && item != T"Items.PAFS_RAMShard" &&
+      item != T"Items.PAFS_HealthFood" && skill == gamedataProficiencyType.Invalid) {
+    this.OnItemAddedToInventory(evt);
+    return;
+  }
+
+  transaction = GameInstance.GetTransactionSystem(GetGame());
+  count = transaction.GetItemQuantity(this, evt.itemID);
+  if (count <= 0) { return; }
+
+  // These records use their PAFS grant in place of the inherited skillbook reward.
+  if (item == T"Items.PAFS_HealthFood") {
+    transaction.RemoveItem(this, evt.itemID, count);
+    PAFSModIOProgression.GrantStat(this, gamedataStatType.Health, 7.0 * ((Float)(count)));
+    this.PAFSModIOShowReward("+" + IntToString(7 * count) + " Max Health");
+  } else if (item == T"Items.PAFS_CyberwareCapacityShard") {
+    amount = MinF(5.0 * ((Float)(count)), PAFSModIOProgression.GetStatHeadroom(this, gamedataStatType.Humanity));
+    if (amount > 0.0) {
+      transaction.RemoveItem(this, evt.itemID, count);
+      PAFSModIOProgression.GrantStat(this, gamedataStatType.Humanity, amount);
+      this.PAFSModIOShowReward("+" + IntToString(((Int32)(amount))) + " Cyberware Capacity");
+    }
+  } else if (item == T"Items.PAFS_RAMShard") {
+    amount = MinF(((Float)(count)), PAFSModIOProgression.GetStatHeadroom(this, gamedataStatType.Memory));
+    if (amount > 0.0) {
+      transaction.RemoveItem(this, evt.itemID, count);
+      PAFSModIOProgression.GrantStat(this, gamedataStatType.Memory, amount);
+      this.PAFSModIOShowReward("+" + IntToString(((Int32)(amount))) + " Max RAM");
+    }
+  } else {
+    development = PAFSModIOProgression.GetDevelopment(this);
+    if (development == NULL) { return; }
+    xp = PAFSModIOProgression.GetSkillXP(this, development, skill, count * 1000);
+    if (xp > 0) {
+      transaction.RemoveItem(this, evt.itemID, count);
+      request = new AddExperience;
+      request.Set(this, xp, skill, false);
+      development.QueueRequest(request);
+      this.PAFSModIOShowReward("+" + IntToString(xp) + " Skill XP");
+    }
+  }
+}
+
+@wrapMethod(ConsumeAction)
+function CompleteAction(gameInstance: GameInstance) {
+  var item: ItemID = GetItemData().GetID();
+  var player: PlayerPuppet = GetPlayer(gameInstance);
+
+  if (ItemID.GetTDBID(item) == T"Items.PAFS_HealthFood" && player != NULL && GetExecutor() == player &&
+      GameInstance.GetTransactionSystem(gameInstance).GetItemQuantity(player, item) > 0) {
+    this.CompleteAction(gameInstance);
+    PAFSModIOProgression.GrantStat(player, gamedataStatType.Health, 7.0);
+    player.PAFSModIOShowReward("+7 Max Health");
+    return;
+  }
+  this.CompleteAction(gameInstance);
+}

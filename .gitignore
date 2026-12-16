@@ -1,0 +1,17 @@
+/build/
+/dist/
+/test-backups/
+/tests/**/build/
+/tests/**/cache/
+*.redscripts
+*.redscripts.h64
+*.log
+REDmodLog.txt
+modioErrorLog.json
+modioHistoryLog.txt
+modioLog.txt
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

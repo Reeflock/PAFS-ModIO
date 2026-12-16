@@ -1,0 +1,1968 @@
+{
+  "Vendors.PAFS_Quantity5": {
+    "$base": "Vendors.Always_Present",
+    "$type": "gamedataConstantStatModifier_Record",
+    "modifierType": "Additive",
+    "value": 5
+  },
+  "Vendors.PAFS_Quantity10": {
+    "$base": "Vendors.Always_Present",
+    "$type": "gamedataConstantStatModifier_Record",
+    "modifierType": "Additive",
+    "value": 10
+  },
+  "Vendors.PAFS_Quantity60": {
+    "$base": "Vendors.Always_Present",
+    "$type": "gamedataConstantStatModifier_Record",
+    "modifierType": "Additive",
+    "value": 60
+  },
+  "Price.PAFS_PerkShard": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 20000
+  },
+  "Items.PAFS_PerkShard": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.IKPerkPointSkillbook",
+    "displayName": "LocKey#51160",
+    "localizedDescription": "LocKey#2694",
+    "isSingleInstance": true,
+    "statModifierGroups": [],
+    "tags": [
+      "Preload",
+      "Consumable",
+      "skillbook",
+      "SkipActivityLogOnRemove",
+      "DontShowLooted",
+      "PerkSkillbook",
+      "LargeSkillbook"
+    ],
+    "buyPrice": [
+      "Price.PAFS_PerkShard"
+    ]
+  },
+  "Vendors.PAFS_Stock_PerkShard": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_PerkShard",
+    "quantity": [
+      "Vendors.PAFS_Quantity60"
+    ]
+  },
+  "Price.PAFS_AttributeShard": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 30000
+  },
+  "Items.PAFS_AttributeShard": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.AttributePointSkillbook",
+    "iconPath": "perkpoints_remover",
+    "isSingleInstance": true,
+    "statModifierGroups": [],
+    "quality": "Quality.Legendary",
+    "tags": [
+      "Preload",
+      "Consumable",
+      "skillbook",
+      "SkipActivityLogOnRemove",
+      "DontShowLooted"
+    ],
+    "buyPrice": [
+      "Price.PAFS_AttributeShard"
+    ]
+  },
+  "Vendors.PAFS_Stock_AttributeShard": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_AttributeShard",
+    "quantity": [
+      "Vendors.PAFS_Quantity60"
+    ]
+  },
+  "Price.PAFS_CyberwareCapacityShard": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 25000
+  },
+  "Items.PAFS_CyberwareCapacityShard": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.CWCapacityPermaReward_Legendary",
+    "isSingleInstance": true,
+    "quality": "Quality.Legendary",
+    "OnEquip": [],
+    "OnAttach": [],
+    "OnLooted": [],
+    "objectActions": [],
+    "effectors": [],
+    "statModifiers": [],
+    "statModifierGroups": [],
+    "tags": [
+      "Preload",
+      "Consumable",
+      "skillbook",
+      "SkipActivityLogOnRemove",
+      "DontShowLooted",
+      "LargeSkillbook"
+    ],
+    "buyPrice": [
+      "Price.PAFS_CyberwareCapacityShard"
+    ]
+  },
+  "Vendors.PAFS_Stock_CyberwareCapacityShard": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_CyberwareCapacityShard",
+    "quantity": [
+      "Vendors.PAFS_Quantity10"
+    ]
+  },
+  "Price.PAFS_RAMShard": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 35000
+  },
+  "Items.PAFS_RAMShard": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.CWCapacityPermaReward_Legendary",
+    "isSingleInstance": true,
+    "quality": "Quality.Legendary",
+    "iconPath": "cw_frontalcortex_fastaccessmemory",
+    "displayName": "LocKey#40779",
+    "localizedDescription": "LocKey#40780",
+    "OnEquip": [],
+    "OnAttach": [],
+    "OnLooted": [],
+    "objectActions": [],
+    "effectors": [],
+    "statModifiers": [],
+    "statModifierGroups": [],
+    "tags": [
+      "Preload",
+      "Consumable",
+      "skillbook",
+      "SkipActivityLogOnRemove",
+      "DontShowLooted",
+      "LargeSkillbook"
+    ],
+    "buyPrice": [
+      "Price.PAFS_RAMShard"
+    ]
+  },
+  "Vendors.PAFS_Stock_RAMShard": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_RAMShard",
+    "quantity": [
+      "Vendors.PAFS_Quantity5"
+    ]
+  },
+  "Price.PAFS_HealthFood": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 15000
+  },
+  "Items.PAFS_HealthFood": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.LowQualityFood1",
+    "isSingleInstance": true,
+    "quality": "Quality.Epic",
+    "localizedDescription": "LocKey#93725",
+    "OnEquip": [],
+    "OnAttach": [],
+    "OnLooted": [],
+    "effectors": [],
+    "statModifiers": [],
+    "statModifierGroups": [],
+    "tags": [
+      "Preload",
+      "Consumable",
+      "Edible",
+      "HasModel",
+      "Food",
+      "Small",
+      "SkipActivityLog",
+      "DontShowLooted"
+    ],
+    "displayName": "LocKey#93104",
+    "iconPath": "prototype_pseudoembryonic_cell_builder",
+    "objectActions": [
+      "ItemAction.Eat",
+      "ItemAction.Drop"
+    ],
+    "itemSecondaryAction": "ItemAction.Eat",
+    "buyPrice": [
+      "Price.PAFS_HealthFood"
+    ]
+  },
+  "Vendors.PAFS_Stock_HealthFood": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_HealthFood",
+    "quantity": [
+      "Vendors.PAFS_Quantity10"
+    ]
+  },
+  "Price.PAFS_SoloShard_T2": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 12000
+  },
+  "Items.PAFS_SoloShard_T2": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.BodySkill_Skillbook",
+    "displayName": "LocKey#93273",
+    "localizedDescription": "LocKey#93274",
+    "iconPath": "brawling_skillbook",
+    "isSingleInstance": true,
+    "quality": "Quality.Uncommon",
+    "OnEquip": [],
+    "OnAttach": [],
+    "OnLooted": [],
+    "objectActions": [],
+    "effectors": [],
+    "statModifiers": [],
+    "statModifierGroups": [],
+    "tags": [
+      "Preload",
+      "Consumable",
+      "skillbook",
+      "SkipActivityLogOnRemove",
+      "DontShowLooted",
+      "LargeSkillbook"
+    ],
+    "buyPrice": [
+      "Price.PAFS_SoloShard_T2"
+    ]
+  },
+  "Vendors.PAFS_Stock_SoloShard_T2": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_SoloShard_T2",
+    "quantity": [
+      "Vendors.PAFS_Quantity10"
+    ]
+  },
+  "Price.PAFS_ShinobiShard_T2": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 12000
+  },
+  "Items.PAFS_ShinobiShard_T2": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.ReflexesSkill_Skillbook",
+    "displayName": "LocKey#93276",
+    "localizedDescription": "LocKey#93275",
+    "iconPath": "kenjutsu_skillbook",
+    "isSingleInstance": true,
+    "quality": "Quality.Uncommon",
+    "OnEquip": [],
+    "OnAttach": [],
+    "OnLooted": [],
+    "objectActions": [],
+    "effectors": [],
+    "statModifiers": [],
+    "statModifierGroups": [],
+    "tags": [
+      "Preload",
+      "Consumable",
+      "skillbook",
+      "SkipActivityLogOnRemove",
+      "DontShowLooted",
+      "LargeSkillbook"
+    ],
+    "buyPrice": [
+      "Price.PAFS_ShinobiShard_T2"
+    ]
+  },
+  "Vendors.PAFS_Stock_ShinobiShard_T2": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_ShinobiShard_T2",
+    "quantity": [
+      "Vendors.PAFS_Quantity10"
+    ]
+  },
+  "Price.PAFS_EngineerShard_T2": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 12000
+  },
+  "Items.PAFS_EngineerShard_T2": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.TechnicalAbilitySkill_Skillbook",
+    "displayName": "LocKey#51169",
+    "localizedDescription": "LocKey#51170",
+    "iconPath": "engineering_skillbook",
+    "isSingleInstance": true,
+    "quality": "Quality.Uncommon",
+    "OnEquip": [],
+    "OnAttach": [],
+    "OnLooted": [],
+    "objectActions": [],
+    "effectors": [],
+    "statModifiers": [],
+    "statModifierGroups": [],
+    "tags": [
+      "Preload",
+      "Consumable",
+      "skillbook",
+      "SkipActivityLogOnRemove",
+      "DontShowLooted",
+      "LargeSkillbook"
+    ],
+    "buyPrice": [
+      "Price.PAFS_EngineerShard_T2"
+    ]
+  },
+  "Vendors.PAFS_Stock_EngineerShard_T2": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_EngineerShard_T2",
+    "quantity": [
+      "Vendors.PAFS_Quantity10"
+    ]
+  },
+  "Price.PAFS_NetrunnerShard_T2": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 12000
+  },
+  "Items.PAFS_NetrunnerShard_T2": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.IntelligenceSkill_Skillbook_Reward",
+    "displayName": "LocKey#93277",
+    "localizedDescription": "LocKey#93278",
+    "iconPath": "hacking_skillbook",
+    "isSingleInstance": true,
+    "quality": "Quality.Uncommon",
+    "OnEquip": [],
+    "OnAttach": [],
+    "OnLooted": [],
+    "objectActions": [],
+    "effectors": [],
+    "statModifiers": [],
+    "statModifierGroups": [],
+    "tags": [
+      "Preload",
+      "Consumable",
+      "skillbook",
+      "SkipActivityLogOnRemove",
+      "DontShowLooted",
+      "LargeSkillbook"
+    ],
+    "buyPrice": [
+      "Price.PAFS_NetrunnerShard_T2"
+    ]
+  },
+  "Vendors.PAFS_Stock_NetrunnerShard_T2": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_NetrunnerShard_T2",
+    "quantity": [
+      "Vendors.PAFS_Quantity10"
+    ]
+  },
+  "Price.PAFS_HeadhunterShard_T2": {
+    "$type": "gamedataConstantStatModifier_Record",
+    "statType": "BaseStats.Price",
+    "modifierType": "Additive",
+    "value": 12000
+  },
+  "Items.PAFS_HeadhunterShard_T2": {
+    "$type": "gamedataConsumableItem_Record",
+    "$base": "Items.CoolSkill_Skillbook",
+    "displayName": "LocKey#93279",
+    "localizedDescription": "LocKey#93280",
+    "iconPath": "stealth_skillbook",
+    "isSingleInstance": true,
+    "quality": "Quality.Uncommon",
+    "OnEquip": [],
+    "OnAttach": [],
+    "OnLooted": [],
+    "objectActions": [],
+    "effectors": [],
+    "statModifiers": [],
+    "statModifierGroups": [],
+    "tags": [
+      "Preload",
+      "Consumable",
+      "skillbook",
+      "SkipActivityLogOnRemove",
+      "DontShowLooted",
+      "LargeSkillbook"
+    ],
+    "buyPrice": [
+      "Price.PAFS_HeadhunterShard_T2"
+    ]
+  },
+  "Vendors.PAFS_Stock_HeadhunterShard_T2": {
+    "$type": "gamedataVendorItem_Record",
+    "item": "Items.PAFS_HeadhunterShard_T2",
+    "quantity": [
+      "Vendors.PAFS_Quantity10"
+    ]
+  },
+  "Vendors.Chinese_Food": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Clothes": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Drinks": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Grilled_Food": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Kiosk": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.Market": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.MeleeTrainer": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.NetrunnerTrainer": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.Packed_Food": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.Tech_Junk": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.aip_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_foodshop_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_gunsmith_01a": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_gunsmith_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_junkshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_junkshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_medicstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se1_ripperdoc_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se5_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se5_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se5_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se5_junkshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.bls_ina_se5_melee_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.cc_downtown_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cct_cpz_cloth_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cct_cpz_food_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cct_cpz_food_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cct_cpz_medic_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.cct_dtn_cloth_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cct_dtn_cyber_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.cct_dtn_food_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.cct_dtn_food_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.cct_dtn_guns_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.cct_dtn_medic_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.cct_dtn_ripdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_gle_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_gle_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.hey_gle_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.hey_gle_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_gle_junkshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_rey_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_rey_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.hey_rey_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.hey_rey_foodshop_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.hey_rey_foodshop_04": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.hey_rey_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_rey_junkshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_rey_netrunner_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_spr_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.hey_spr_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.hey_spr_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_spr_junkshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_spr_medicstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.hey_spr_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.heywood_del_rey_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.heywood_glen_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.heywood_springs_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.pac_cvi_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.pac_cvi_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.pac_cvi_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.pac_cvi_medicstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.pac_cvi_melee_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.pac_cvi_techstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.pac_wwd_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.pac_wwd_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.pac_wwd_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.pac_wwd_melee_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.pac_wwd_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.pacific_view_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.pacific_west_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.pacific_west_armorsmith_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.q105_dollhouse_bar_barkeeper": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.santo_domingo_arroyo_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.santo_domingo_rancho_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.std_arr_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.std_arr_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_arr_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.std_arr_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.std_arr_foodshop_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.std_arr_foodshop_04": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.std_arr_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_arr_medicstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_arr_melee_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_arr_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_arr_techstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_rcr_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.std_rcr_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_rcr_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.std_rcr_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_rcr_medicstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_rcr_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.std_rcr_techstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_awf_foodstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_kab_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_kab_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_kab_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_kab_foodshop_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_kab_foodshop_04": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_kab_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_kab_gunsmith_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_kab_junkshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_kab_medicstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_kab_netrunner_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_kab_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_kab_ripperdoc_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_kab_ripperdoc_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_kab_techstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_kabuki_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_lch_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_lch_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_lch_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.wat_lch_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_lch_foodshop_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_lch_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_lch_medicstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_lch_melee_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_lch_melee_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_lch_netrunner_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_lch_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_little_china_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_nid_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_nid_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_nid_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_nid_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_nid_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_nid_medicstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_nid_medicstore_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_nid_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wat_northside_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wat_waterfront_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_hil_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_hil_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_hil_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_hil_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_hil_ripdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_clothingshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_clothingshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_foodshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_foodshop_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_foodshop_04": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_foodshop_05": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_gunsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HeadhunterShard_T2",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_jig_bar_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_junkshop_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_junkshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_junkshop_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_medicstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_medicstore_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_medicstore_03": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_melee_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_netrunner_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_netrunner_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_RAMShard",
+        "Vendors.PAFS_Stock_NetrunnerShard_T2",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_ripperdoc_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_ripperdoc_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_jpn_techstore_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_EngineerShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_nok_cyberware_store_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_CyberwareCapacityShard",
+        "Vendors.PAFS_Stock_SoloShard_T2",
+        "Vendors.PAFS_Stock_ShinobiShard_T2"
+      ]
+    }
+  },
+  "Vendors.wbr_nok_foodshop_02": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  },
+  "Vendors.wbr_nok_medic_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard",
+        "Vendors.PAFS_Stock_HealthFood",
+        "Vendors.PAFS_Stock_SoloShard_T2"
+      ]
+    }
+  },
+  "Vendors.wes_japan_town_armorsmith_01": {
+    "itemStock": {
+      "!append-once": [
+        "Vendors.PAFS_Stock_PerkShard",
+        "Vendors.PAFS_Stock_AttributeShard"
+      ]
+    }
+  }
+}
